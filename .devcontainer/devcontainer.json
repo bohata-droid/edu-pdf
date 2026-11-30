@@ -1,1 +1,15 @@
-
+{
+  "name": "EduPage PDF stahovač",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": ".."
+  },
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "EduPage PDF aplikace",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": "uvicorn app:app --host 0.0.0.0 --port 8000 > /tmp/edupage-web.log 2>&1 &"
+}
